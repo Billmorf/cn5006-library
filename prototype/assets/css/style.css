@@ -1,3 +1,207 @@
+/* ==========================================================
+   1. Μεταβλητές: χρώματα και τιμές σε ένα σημείο
+   ========================================================== */
+:root {
+    --color-primary: #1f4e79;
+    --color-primary-dark: #163a5a;
+    --color-accent: #c8963e;
+    --color-accent-dark: #a97a2c;
+    --color-bg: #f7f5f0;
+    --color-text: #2b2b2b;
+    --radius: 8px;
+    --shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* ==========================================================
+   2. Βάση
+   ========================================================== */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.6;
+    color: var(--color-text);
+    background: var(--color-bg);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+.container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+.section {
+    padding-top: 2.5rem;
+    padding-bottom: 2.5rem;
+}
+
+/* ==========================================================
+   3. Header
+   ========================================================== */
+.site-header {
+    background: var(--color-primary);
+    position: sticky;
+    top: 0;
+    z-index: 1100; /* πάνω από τα κουμπιά του Leaflet (z-index 1000) */
+}
+
+.header-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+}
+
+.logo {
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.15rem;
+    text-decoration: none;
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.main-nav a {
+    color: #fff;
+    text-decoration: none;
+}
+
+/* ==========================================================
+   4. Κουμπιά
+   ========================================================== */
+.btn {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    background: var(--color-accent);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius);
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn:hover {
+    background: var(--color-accent-dark);
+}
+
+.btn-large {
+    padding: 0.8rem 1.6rem;
+    font-size: 1.1rem;
+}
+
+/* ==========================================================
+   5. Hero
+   ========================================================== */
+.hero {
+    background:
+            linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)),
+            url("../../pictures/hero.jpg") center / cover no-repeat;
+    color: #fff;
+    text-align: center;
+    padding: 4rem 0;
+}
+
+.hero h1 {
+    font-size: 1.8rem;
+    margin: 0 0 1rem;
+}
+
+.hero p {
+    max-width: 600px;
+    margin: 0 auto 1.5rem;
+}
+
+/* ==========================================================
+   6. Σχετικά, κάρτες, χάρτης
+   ========================================================== */
+.about {
+    display: grid;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+.about img {
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+.card {
+    background: #fff;
+    padding: 1.25rem;
+    border-radius: var(--radius);
+    border-top: 4px solid var(--color-accent);
+    box-shadow: var(--shadow);
+}
+
+.card h3 {
+    margin-top: 0;
+    color: var(--color-primary);
+}
+
 #map {
-    height: 350px;
+    height: 300px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+/* ==========================================================
+   7. Footer
+   ========================================================== */
+.site-footer {
+    background: var(--color-primary-dark);
+    color: #ddd;
+    text-align: center;
+    font-size: 0.9rem;
+    padding: 1.5rem 0;
+    margin-top: 2rem;
+}
+
+/* ==========================================================
+   8. Tablet και πάνω (≥ 768px)
+   ========================================================== */
+@media (min-width: 768px) {
+    .hero {
+        padding: 6rem 0;
+    }
+
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+
+    .about {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .info-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    #map {
+        height: 400px;
+    }
 }
