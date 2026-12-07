@@ -60,3 +60,9 @@ CREATE TABLE loans (
         FOREIGN KEY (book_id) REFERENCES books(book_id)
         ON DELETE RESTRICT ON UPDATE CASCADE
 ) ENGINE=InnoDB;
+
+ALTER TABLE loans
+    ADD COLUMN reservation_id INT UNSIGNED NULL AFTER book_id,
+    ADD CONSTRAINT fk_loan_reservation
+        FOREIGN KEY (reservation_id) REFERENCES reservations(reservation_id)
+            ON DELETE SET NULL ON UPDATE CASCADE;

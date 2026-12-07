@@ -2,20 +2,32 @@
  * Ελεγχος εγκυροτητας της φορμας εγγραφης στον browser.
  */
 document.addEventListener('DOMContentLoaded', function () {
-    const form = document.getElementById('register-form');
+    attachValidation('register-form', validateRegisterForm);
+    attachValidation('login-form', validateLoginForm);
+});
+
+/**
+ * Συνδέει μια function ελέγχου με την υποβολή μιας φόρμας.
+ * Αν υπάρχουν λάθη, τα εμφανίζει και σταματάει την αποστολή.
+ *
+ * @param {string}   formId
+ * @param {Function} validator
+ */
+function attachValidation(formId, validator) {
+    const form = document.getElementById(formId);
     if (!form) {
         return;
     }
 
     form.addEventListener('submit', function (event) {
-        const errors = validateRegisterForm(form);
+        const errors = validator(form);
         showErrors(form, errors);
 
         if (Object.keys(errors).length > 0) {
             event.preventDefault();
         }
     });
-});
+}
 
 /**
  * @param {HTMLFormElement}
@@ -69,4 +81,27 @@ function showErrors(form, errors) {
        const fieldName = element.id.replace('-error', '');
        element.textContent = errors[fieldName] || '';
     });
+}
+
+/**
+ * Ελέγχει τα πεδία της φόρμας σύνδεσης.
+ *
+ * @param {HTMLFormElement} form
+ * @returns {Object} Αντικείμενο της μορφής { όνομαΠεδίου: 'μήνυμα λάθους' }
+ */
+function validateLoginForm(form) {
+    const errors = {};
+
+    const email    = form.email.value.trim();
+    const password = form.password.value;
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        errors.email = 'Μη έγκυρο email.';
+    }
+
+    if (password === '') {
+        errors.password = 'Συμπληρώστε το password.';
+    }
+
+    return errors;
 }
