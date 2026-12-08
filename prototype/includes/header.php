@@ -1,8 +1,9 @@
 <?php
 /**
-@var string $pageTitle
-@var string $base
-@var bool $useMap
+*@var string $pageTitle
+*@var string $base
+*@var bool $useMap
+*@var string $bodyClass
 */
 $base = $base ?? '';
 ?>
@@ -18,13 +19,17 @@ $base = $base ?? '';
     <?php endif; ?>
     <link rel="stylesheet" href="<?= $base ?>assets/css/style.css">
 </head>
-<body>
-<header class="site-header">
+<body class="<?= e($bodyClass ?? '') ?>"><header class="site-header">
     <div class="container header-inner">
         <a href="<?= $base ?>index.php" class="logo">Βιβλιοθήκη Ελευσίνας</a>
         <nav class="main-nav">
-            <a href="<?= $base ?>login.php">Σύνδεση</a>
-            <a href="<?= $base ?>register.php" class="btn">Εγγραφή</a>
+            <?php if (Auth::isLoggedIn()): ?>
+                <a href="<?= $base ?>dashboard.php"><?= e($_SESSION['username']) ?></a>
+                <a href="<?= $base ?>logout.php" class="btn">Αποσύνδεση</a>
+            <?php else: ?>
+                <a href="<?= $base ?>login.php">Σύνδεση</a>
+                <a href="<?= $base ?>register.php" class="btn">Εγγραφή</a>
+            <?php endif; ?>
         </nav>
     </div>
 </header>

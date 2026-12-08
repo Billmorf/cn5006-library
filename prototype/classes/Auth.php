@@ -46,7 +46,7 @@ class Auth
     /**
      * Ελεγχει αν υπαρχει συνδεδεμενος χρηστης
      *
-     * @return bool;
+     * @return bool
      */
     public static function isLoggedIn(): bool
     {
@@ -57,12 +57,44 @@ class Auth
      * Αν ο χρηστης δεν ειναι συνδεδεμενος τον στελνει στην σελιδα συνδεσης
      *
      * @param string $base
-     * @retun void
+     * @return void
      */
     public static function requireLogin(string $base = ''): void
     {
         if (!self::isLoggedIn()) {
             header('Location: ' . $base . 'login.php');
+            exit;
+        }
+    }
+
+    /**
+     * Ελέγχει αν ο συνδεδεμένος χρήστης έχει τον συγκεκριμένο ρόλο.
+     *
+     * @param int $roleId
+     * @return bool
+     */
+    public static function hasRole(int $roleId): bool
+    {
+        return self::isLoggedIn() && $_SESSION['role_id'] === $roleId;
+    }
+
+    /**
+     * Επιτρέπει πρόσβαση μόνο σε χρήστες του συγκεκριμένου ρόλου.
+     * Μη συνδεδεμένος χρήστης → σελίδα σύνδεσης.
+     * Χρήστης άλλου ρόλου → σελίδα "Forbidden Action" (HTTP 403).
+     *
+     * @param int    $roleId
+     * @param string $base
+     * @return void
+     */
+    public static function requireRole(int $roleId, string $base = ''): void
+    {
+        self::requireLogin($base);
+
+        if (!self::hasRole($roleId)) {
+            http_response_code(403);
+            $pageTitle = 'Forbidden Action | Βιβλιοθήκη Ελευσίνας';
+            require __DIR__ . '/../includes/forbidden.php';
             exit;
         }
     }
